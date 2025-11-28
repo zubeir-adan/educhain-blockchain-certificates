@@ -718,7 +718,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 **Adan Zubeir Abdullahi**
 
 - GitHub: [@zubeir-adan](https://github.com/zubeir-adan)
-- LinkedIn: [Adan Zubeir](https://linkedin.com/in/adan-zubeir)
+- LinkedIn: [Adan Zubeir](https://linkedin.com/in/zubeir-adan)
 - Email: zubeir.adan@strathmore.edu
 - University: Strathmore University, Kenya
 
