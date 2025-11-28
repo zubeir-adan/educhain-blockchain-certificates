@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduChain Institution Portal - Issue & Manage Certificates</title>
+    <link rel="stylesheet" href="institution-portal.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="background-animation">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-left">
+                <a href="../../index.html" style="display: flex; align-items: center; gap: 1rem; text-decoration: none;">
+                    <img src="../../img/Logo.png" alt="EduChain Logo" class="logo-img">
+                    <div class="brand-info">
+                        <h1 class="brand-title">EduChain</h1>
+                        <p class="brand-subtitle">Institution Portal</p>
+                    </div>
+                </a>
+            </div>
+            <div class="navbar-right">
+                <button id="connectBtn" class="connect-button">
+                    <svg class="button-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 2L3 7V13L10 18L17 13V7L10 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Connect Wallet
+                </button>
+                <div id="walletDisplay" class="wallet-display hidden">
+                    <div class="wallet-info-container">
+                        <div class="wallet-avatar">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M3 9L12 2L21 9V20C21 20.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V9Z" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="wallet-details">
+                            <span id="institutionName" class="wallet-name"></span>
+                            <span id="walletAddress" class="wallet-address"></span>
+                        </div>
+                    </div>
+                    <div class="status-indicator"></div>
+                </div>
+                <button id="logoutBtn" class="logout-button hidden">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M9 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M16 17L21 12L16 7M21 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Alert Container -->
+            <div id="alertContainer" class="alert-container"></div>
+
+            <!-- Access Verification Card -->
+            <div class="glass-card" id="accessCard">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <rect x="3" y="11" width="18" height="11" rx="2" stroke="currentColor" stroke-width="2"/>
+                            <path d="M7 11V7C7 5.67392 7.52678 4.40215 8.46447 3.46447C9.40215 2.52678 10.6739 2 12 2C13.3261 2 14.5979 2.52678 15.5355 3.46447C16.4732 4.40215 17 5.67392 17 7V11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h2 class="card-title">Institution Access</h2>
+                </div>
+                <div id="accessStatus" class="card-content">
+                    <div class="loading-state">
+                        <div class="spinner-large"></div>
+                        <p>Verifying institution status...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Section -->
+            <div id="dashboardSection" class="hidden">
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card" onclick="switchTab('all')">
+                        <div class="stat-icon blue">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" stroke-width="2"/>
+                                <path d="M14 2V8H20" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <p class="stat-label">Total Certificates</p>
+                            <h3 class="stat-value" id="totalCerts">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="stat-card" onclick="switchTab('issued')">
+                        <div class="stat-icon green">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M22 11.08V12C21.9988 14.1564 21.3005 16.2547 20.0093 17.9818C18.7182 19.7088 16.9033 20.9725 14.8354 21.5839C12.7674 22.1953 10.5573 22.1219 8.53447 21.3746C6.51168 20.6273 4.78465 19.2461 3.61096 17.4371C2.43727 15.628 1.87979 13.4881 2.02168 11.3363C2.16356 9.18455 2.99721 7.13631 4.39828 5.49706C5.79935 3.85781 7.69279 2.71537 9.79619 2.24013C11.8996 1.76489 14.1003 1.98232 16.07 2.86" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M22 4L12 14.01L9 11.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <p class="stat-label">Active Certificates</p>
+                            <h3 class="stat-value" id="activeCerts">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="stat-card" onclick="switchTab('revoked')">
+                        <div class="stat-icon red">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                <path d="M15 9L9 15M9 9L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <p class="stat-label">Revoked</p>
+                            <h3 class="stat-value" id="revokedCerts">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="stat-card" onclick="switchTab('month')">
+                        <div class="stat-icon purple">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+                                <path d="M16 2V6M8 2V6M3 10H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <p class="stat-label">This Month</p>
+                            <h3 class="stat-value" id="monthCerts">0</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <button class="btn btn-primary btn-large" onclick="openIssueModal()">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                            <path d="M12 8V16M8 12H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        Issue New Certificate
+                    </button>
+                </div>
+
+                <!-- Certificates Management -->
+                <div class="glass-card">
+                    <div class="card-header space-between">
+                        <div class="header-left">
+                            <div class="card-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <h2 class="card-title">Issued Certificates</h2>
+                        </div>
+                        <div class="header-actions">
+                            <div class="search-box">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                    <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                                <input type="text" id="searchInput" placeholder="Search by name or address..." class="search-input">
+                            </div>
+                            <button class="icon-button" onclick="loadCertificates()">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                    <path d="M1 4V10H7M23 20V14H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M20.49 9C19.9828 7.56678 19.1209 6.28536 17.9845 5.27541C16.8482 4.26546 15.4745 3.55976 13.9917 3.22426C12.5089 2.88875 10.9652 2.93434 9.50481 3.35677C8.04437 3.77921 6.71475 4.56471 5.64 5.64L1 10M23 14L18.36 18.36C17.2853 19.4353 15.9556 20.2208 14.4952 20.6432C13.0348 21.0657 11.4911 21.1112 10.0083 20.7757C8.52547 20.4402 7.1518 19.7345 6.01547 18.7246C4.87913 17.7146 4.01717 16.4332 3.51 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="filter-tabs">
+                            <button class="filter-tab active" data-filter="all">All</button>
+                            <button class="filter-tab" data-filter="issued">Active</button>
+                            <button class="filter-tab" data-filter="revoked">Revoked</button>
+                        </div>
+                        <div id="certificatesList" class="certificates-list">
+                            <div class="loading-state">
+                                <div class="spinner-large"></div>
+                                <p>Loading certificates...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Issue Certificate Modal -->
+    <div id="issueModal" class="modal-overlay hidden" onclick="if(event.target === this) closeIssueModal()">
+        <div class="large-modal">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" stroke-width="2"/>
+                        <path d="M14 2V8H20" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    Issue New Certificate
+                </h3>
+                <button class="modal-close" onclick="closeIssueModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="issueForm" class="issue-form">
+                    <div class="form-section">
+                        <h4 class="section-title">Student Information</h4>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Student Full Name *</label>
+                                <input type="text" id="studentName" class="form-input" placeholder="John Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Student Wallet Address *</label>
+                                <input type="text" id="studentAddress" class="form-input" placeholder="0x..." required>
+                                <span class="form-helper">Student's Ethereum wallet address</span>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Student Email *</label>
+                                <input type="email" id="studentEmail" class="form-input" placeholder="student@example.com" required>
+                                <span class="form-helper">Certificate will be sent here</span>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Student ID (Optional)</label>
+                                <input type="text" id="studentId" class="form-input" placeholder="ST123456">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4 class="section-title">Certificate Details</h4>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Course/Program Name *</label>
+                                <input type="text" id="courseName" class="form-input" placeholder="Blockchain Development" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Certificate Type *</label>
+                                <select id="certificateType" class="form-input" required>
+                                    <option value="">Select type...</option>
+                                    <option value="Degree">Degree</option>
+                                    <option value="Diploma">Diploma</option>
+                                    <option value="Certificate">Certificate</option>
+                                    <option value="Course Completion">Course Completion</option>
+                                    <option value="Professional Certificate">Professional Certificate</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Grade/Result *</label>
+                                <input type="text" id="grade" class="form-input" placeholder="A, B+, Pass, etc." required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Completion Date *</label>
+                                <input type="date" id="completionDate" class="form-input" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4 class="section-title">Certificate Document</h4>
+                        <div class="form-group">
+                            <label class="form-label">Upload Certificate PDF *</label>
+                            <div class="file-upload-area" id="fileUploadArea">
+                                <input type="file" id="certificatePDF" accept=".pdf" class="file-input" required>
+                                <div class="file-upload-content">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                                        <path d="M21 15V19C21 19.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                        <path d="M17 8L12 3L7 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                        <path d="M12 3V15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                    <p class="upload-text">Click to upload or drag and drop</p>
+                                    <p class="upload-subtext">PDF file (max 10MB)</p>
+                                </div>
+                                <div id="filePreview" class="file-preview hidden"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeIssueModal()">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="issueBtn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M22 11.08V12C21.9988 14.1564 21.3005 16.2547 20.0093 17.9818C18.7182 19.7088 16.9033 20.9725 14.8354 21.5839C12.7674 22.1953 10.5573 22.1219 8.53447 21.3746C6.51168 20.6273 4.78465 19.2461 3.61096 17.4371C2.43727 15.628 1.87979 13.4881 2.02168 11.3363C2.16356 9.18455 2.99721 7.13631 4.39828 5.49706C5.79935 3.85781 7.69279 2.71537 9.79619 2.24013C11.8996 1.76489 14.1003 1.98232 16.07 2.86" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M22 4L12 14.01L9 11.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            Issue Certificate
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Certificate Details Modal -->
+    <div id="detailsModal" class="modal-overlay hidden" onclick="if(event.target === this) closeDetailsModal()">
+        <div class="large-modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Certificate Details</h3>
+                <button class="modal-close" onclick="closeDetailsModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body" id="detailsContent">
+                <!-- Dynamic content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Load External Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    
+    <!-- Load Institution Portal Script -->
+    <script src="institution-portal.js"></script>
+</body>
+</html>

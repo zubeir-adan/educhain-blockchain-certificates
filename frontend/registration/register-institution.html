@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Institution - EduChain</title>
+    <link rel="stylesheet" href="register-institution.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body id="top">
+    <!-- Animated Background -->
+    <div class="background-animation">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="../landing/index.html" class="navbar-left">
+                <img src="../../img/Logo.png" alt="EduChain Logo" class="logo-img">
+                <div class="brand-info">
+                    <h1 class="brand-title">EduChain</h1>
+                    <p class="brand-subtitle">Blockchain Certificates</p>
+                </div>
+            </a>
+            <div class="navbar-right">
+                <a href="../landing/index.html" class="nav-button outline">
+                    <svg class="button-icon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    Back to Home
+                </a>
+                <a href="../verification-portal/index.html" class="nav-button secondary">
+                    <svg class="button-icon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    Verify Certificate
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="header-badge">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                        <path d="M16 21V19C16 17.9391 15.5786 16.9217 14.8284 16.1716C14.0783 15.4214 13.0609 15 12 15H5C3.93913 15 2.92172 15.4214 1.17157 16.1716C0.421427 16.9217 0 17.9391 0 19V21" stroke="currentColor" stroke-width="2"/>
+                        <circle cx="8.5" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+                        <path d="M20 8V14M23 11H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    Institution Registration
+                </div>
+                <h1 class="page-title">Join the Blockchain Revolution</h1>
+                <p class="page-subtitle">
+                    Register your institution to start issuing tamper-proof, verifiable certificates 
+                    on the blockchain. Our team will review your application within 24-48 hours.
+                </p>
+            </div>
+
+            <!-- Registration Form Card -->
+            <div class="form-card">
+                <div class="form-header">
+                    <div class="form-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                            <path d="M3 9L12 2L21 9V20C21 20.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V9Z" stroke="currentColor" stroke-width="2"/>
+                            <path d="M9 22V12H15V22" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div class="form-header-text">
+                        <h2 class="form-title">Institution Details</h2>
+                        <p class="form-description">Please provide accurate information. All fields marked with * are required.</p>
+                    </div>
+                </div>
+
+                <form id="registrationForm" class="registration-form">
+                    <!-- Institution Information -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M3 9L12 2L21 9V20C21 20.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V9Z" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            Basic Information
+                        </h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="institutionName" class="form-label">
+                                    Institution Name *
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="institutionName" 
+                                    name="institutionName"
+                                    class="form-input" 
+                                    placeholder="e.g., University of Nairobi"
+                                    required
+                                >
+                                <span class="form-helper">Official registered name of your institution</span>
+                            </div>
+                        </div>
+
+                        <div class="form-row two-col">
+                            <div class="form-group">
+                                <label for="registrationNumber" class="form-label">
+                                    Registration Number *
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="registrationNumber" 
+                                    name="registrationNumber"
+                                    class="form-input" 
+                                    placeholder="e.g., REG/2020/12345"
+                                    required
+                                >
+                                <span class="form-helper">Government registration number</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="country" class="form-label">
+                                    Country *
+                                </label>
+                                <select id="country" name="country" class="form-input" required>
+                                    <option value="">Select Country</option>
+                                    <option value="Kenya">Kenya</option>
+                                    <option value="Uganda">Uganda</option>
+                                    <option value="Tanzania">Tanzania</option>
+                                    <option value="Rwanda">Rwanda</option>
+                                    <option value="Ethiopia">Ethiopia</option>
+                                    <option value="Ghana">Ghana</option>
+                                    <option value="Nigeria">Nigeria</option>
+                                    <option value="South Africa">South Africa</option>
+                                    <option value="Egypt">Egypt</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                                <span class="form-helper">Where is your institution located?</span>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="website" class="form-label">
+                                    Institution Website
+                                </label>
+                                <input 
+                                    type="url" 
+                                    id="website" 
+                                    name="website"
+                                    class="form-input" 
+                                    placeholder="https://www.example.edu"
+                                >
+                                <span class="form-helper">Official website (optional but recommended)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Information -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 4.58579 16.1716C3.21071 16.9217 3 17.9391 3 19V21" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            Contact Information
+                        </h3>
+
+                        <div class="form-row two-col">
+                            <div class="form-group">
+                                <label for="contactEmail" class="form-label">
+                                    Official Email Address *
+                                </label>
+                                <input 
+                                    type="email" 
+                                    id="contactEmail" 
+                                    name="contactEmail"
+                                    class="form-input" 
+                                    placeholder="registrar@university.edu"
+                                    required
+                                >
+                                <span class="form-helper">We'll send approval confirmation here</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phoneNumber" class="form-label">
+                                    Phone Number
+                                </label>
+                                <input 
+                                    type="tel" 
+                                    id="phoneNumber" 
+                                    name="phoneNumber"
+                                    class="form-input" 
+                                    placeholder="+254 700 000000"
+                                >
+                                <span class="form-helper">Include country code (optional)</span>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contactPerson" class="form-label">
+                                    Contact Person Name *
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="contactPerson" 
+                                    name="contactPerson"
+                                    class="form-input" 
+                                    placeholder="Dr. Jane Doe"
+                                    required
+                                >
+                                <span class="form-helper">Primary contact for this account</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Blockchain Information -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2"/>
+                                <path d="M2 17L12 22L22 17M2 12L12 17L22 12" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            Blockchain Wallet
+                        </h3>
+
+                        <div class="info-box">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                <path d="M12 16V12M12 8H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            <div class="info-text">
+                                <strong>Important:</strong> You must already have created an Ethereum wallet address. 
+                                This address will be used to issue certificates on the blockchain. 
+                                <a href="https://metamask.io" target="_blank">Get MetaMask wallet here</a>.
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="walletAddress" class="form-label">
+                                    Ethereum Wallet Address *
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="walletAddress" 
+                                    name="walletAddress"
+                                    class="form-input monospace" 
+                                    placeholder="0x..."
+                                    required
+                                    pattern="^0x[a-fA-F0-9]{40}$"
+                                >
+                                <span class="form-helper">Must be a valid Ethereum address (starts with 0x)</span>
+                            </div>
+                        </div>
+
+                        <button type="button" id="connectMetaMaskBtn" class="metamask-btn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2"/>
+                                <path d="M2 17L12 22L22 17M2 12L12 17L22 12" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            Connect MetaMask to Auto-Fill
+                        </button>
+                    </div>
+
+                    <!-- Document Upload -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" stroke-width="2"/>
+                                <path d="M14 2V8H20M16 13H8M16 17H8M10 9H8" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            Verification Documents
+                        </h3>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="charterDocument" class="form-label">
+                                    Charter/Registration Document *
+                                </label>
+                                <div class="file-upload-area" id="fileUploadArea">
+                                    <input 
+                                        type="file" 
+                                        id="charterDocument" 
+                                        name="charterDocument"
+                                        class="file-input" 
+                                        accept=".pdf,.jpg,.jpeg,.png"
+                                        required
+                                    >
+                                    <div class="file-upload-content">
+                                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                                            <path d="M21 15V19C21 19.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                            <path d="M17 8L12 3L7 8M12 3V15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                        </svg>
+                                        <p class="upload-text">
+                                            <span class="upload-button">Click to upload</span> or drag and drop
+                                        </p>
+                                        <p class="upload-hint">PDF, JPG, or PNG (Max 10MB)</p>
+                                    </div>
+                                    <div class="file-preview hidden" id="filePreview">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                            <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" stroke-width="2"/>
+                                        </svg>
+                                        <div class="file-info">
+                                            <p class="file-name" id="fileName"></p>
+                                            <p class="file-size" id="fileSize"></p>
+                                        </div>
+                                        <button type="button" class="file-remove" id="fileRemove">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                                <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                                <span class="form-helper">Upload your official institution charter or registration certificate</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Agreement -->
+                    <div class="form-section">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="agreement" name="agreement" required>
+                            <label for="agreement" class="checkbox-label">
+                                I confirm that all information provided is accurate and I have the authority 
+                                to register this institution on EduChain. I understand that false information 
+                                may result in rejection or account suspension. *
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="form-actions">
+                        <button type="submit" class="submit-btn" id="submitBtn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M22 2L11 13M22 2L15 22L11 13M22 2L2 9L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span id="submitBtnText">Submit Application</span>
+                        </button>
+                        <p class="submit-note">
+                            By submitting, you agree to our Terms of Service and Privacy Policy
+                        </p>
+                    </div>
+                </form>
+            </div>
+
+            <!-- What Happens Next -->
+            <div class="info-card">
+                <h3 class="info-card-title">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                        <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    What Happens Next?
+                </h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-marker">1</div>
+                        <div class="timeline-content">
+                            <h4>Application Review</h4>
+                            <p>Our team will verify your documents and institution details within 24-48 hours.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker">2</div>
+                        <div class="timeline-content">
+                            <h4>Blockchain Registration</h4>
+                            <p>Once approved, we'll register your institution on the Ethereum blockchain.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker">3</div>
+                        <div class="timeline-content">
+                            <h4>Email Confirmation</h4>
+                            <p>You'll receive an email with login instructions and a link to your institution portal.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker">4</div>
+                        <div class="timeline-content">
+                            <h4>Start Issuing Certificates</h4>
+                            <p>Log in with MetaMask and begin issuing tamper-proof blockchain certificates!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay hidden" id="successModal">
+        <div class="success-modal">
+            <div class="success-icon">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="10" stroke="#10b981" stroke-width="2"/>
+                    <path d="M9 12L11 14L15 10" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <h2 class="success-title">Application Submitted Successfully!</h2>
+            <p class="success-message">
+                Thank you for registering with EduChain. We've received your application and 
+                will review it within 24-48 hours. You'll receive an email at 
+                <strong id="submittedEmail"></strong> once your institution is approved.
+            </p>
+            <div class="success-actions">
+                <a href="../landing/index.html" class="success-btn primary">
+                    Back to Home
+                </a>
+                <a href="../verification-portal/index.html" class="success-btn secondary">
+                    Try Certificate Verification
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
+    
+    <!-- Ethers.js for MetaMask -->
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+    
+    <!-- Registration Script -->
+    <script src="register-institution.js"></script>
+</body>
+</html>

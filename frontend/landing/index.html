@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduChain - Trust. Verify. Empower. | Blockchain Certificates for Kenya and Africa!</title>
+    <link rel="stylesheet" href="landing.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body id="top">
+    <!-- Animated Background -->
+    <div class="background-animation">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="#top" class="navbar-left">
+                <img src="../../img/Logo.png" alt="EduChain Logo" class="logo-img">
+                <div class="brand-info">
+                    <h1 class="brand-title">EduChain KE</h1>
+                    <p class="brand-subtitle">Blockchain Certificates</p>
+                </div>
+            </a>
+            <div class="navbar-right">
+                <a href="../registration/register-institution.html" class="nav-button primary">
+                    <svg class="button-icon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <path d="M16 21V19C16 17.9391 15.5786 16.9217 14.8284 16.1716C14.0783 15.4214 13.0609 15 12 15H5C3.93913 15 2.92172 15.4214 1.17157 16.1716C0.421427 16.9217 0 17.9391 0 19V21" stroke="currentColor" stroke-width="2"/>
+                        <circle cx="8.5" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+                        <path d="M20 8V14M23 11H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    Register Institution
+                </a>
+                <a href="../verification-portal/index.html" class="nav-button secondary">
+                    <svg class="button-icon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    Verify Document
+                </a>
+                <div class="login-wrapper">
+                    <button class="nav-button outline" id="loginBtn">
+                        <svg class="button-icon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+                            <path d="M15 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M10 17L15 12L10 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M15 12H3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        Login
+                        <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none">
+                            <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                    <!-- Login Dropdown -->
+                    <div class="login-dropdown hidden" id="loginDropdown">
+                        <h3 class="dropdown-title">Login as:</h3>
+                        <div class="login-options">
+                            <label class="login-option">
+                                <input type="radio" name="loginType" value="admin" checked>
+                                <span class="option-content">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" stroke="currentColor" stroke-width="2"/>
+                                        <path d="M7 11V7C7 5.67392 7.52678 4.40215 8.46447 3.46447C9.40215 2.52678 10.6739 2 12 2C13.3261 2 14.5979 2.52678 15.5355 3.46447C16.4732 4.40215 17 5.67392 17 7V11" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                    <span>Admin</span>
+                                </span>
+                            </label>
+                            <label class="login-option">
+                                <input type="radio" name="loginType" value="institution">
+                                <span class="option-content">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                        <path d="M3 9L12 2L21 9V20C21 20.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V9Z" stroke="currentColor" stroke-width="2"/>
+                                        <path d="M9 22V12H15V22" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                    <span>Institution</span>
+                                </span>
+                            </label>
+                        </div>
+                        <button class="dropdown-continue-btn" id="continueLoginBtn">
+                            Continue
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Blockchain-Powered Education
+                    </div>
+                    <h1 class="hero-title">
+                        Trust. Verify. Empower.
+                    </h1>
+                    <p class="hero-subtitle">
+                        Blockchain Certificates for Kenya and Africa
+                    </p>
+                    <p class="hero-description">
+                        Academic credentials that can never be forged, lost, or questioned. 
+                        Built on immutable blockchain technology, EduChain restores trust 
+                        in education and empowers students with certificates they truly own.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="../registration/register-institution.html" class="hero-btn primary">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M16 21V19C16 17.9391 15.5786 16.9217 14.8284 16.1716C14.0783 15.4214 13.0609 15 12 15H5C3.93913 15 2.92172 15.4214 1.17157 16.1716C0.421427 16.9217 0 17.9391 0 19V21" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="8.5" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+                                <path d="M20 8V14M23 11H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            Register Your Institution
+                        </a>
+                        <a href="../verification-portal/index.html" class="hero-btn secondary">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M21 21L15 15M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            Verify a Certificate
+                        </a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">100%</div>
+                            <div class="stat-label">Tamper-Proof</div>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <div class="stat-value">Instant</div>
+                            <div class="stat-label">Verification</div>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <div class="stat-value">Forever</div>
+                            <div class="stat-label">Accessible</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="floating-card card-1">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+                            <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="#10b981" stroke-width="2"/>
+                        </svg>
+                        <div class="card-text">Verified</div>
+                    </div>
+                    <div class="floating-card card-2">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+                            <rect x="3" y="3" width="18" height="18" rx="2" stroke="#6366f1" stroke-width="2"/>
+                            <path d="M3 9H21M9 3V9" stroke="#6366f1" stroke-width="2"/>
+                        </svg>
+                        <div class="card-text">Blockchain</div>
+                    </div>
+                    <div class="floating-card card-3">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#f59e0b" stroke-width="2"/>
+                            <path d="M2 17L12 22L22 17M2 12L12 17L22 12" stroke="#f59e0b" stroke-width="2"/>
+                        </svg>
+                        <div class="card-text">Secure</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About EduChain Section -->
+        <section class="about-section" id="about">
+            <div class="section-container">
+                <div class="section-header">
+                    <div class="section-badge">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                            <path d="M12 16V12M12 8H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        About EduChain
+                    </div>
+                    <h2 class="section-title">Restoring Trust in Education</h2>
+                    <p class="section-subtitle">
+                        Where Blockchain Technology Meets Academic Excellence
+                    </p>
+                </div>
+                
+                <div class="about-content">
+                    <div class="about-text">
+                        <div class="about-paragraph">
+                            <h3>🎓 For Academia</h3>
+                            <p>
+                                In a world where academic fraud threatens the very integrity of education, 
+                                EduChain stands as an unshakeable pillar of truth. We've created a system 
+                                where certificates transcend paper—they become permanent, verifiable records 
+                                etched into an immutable digital ledger that spans generations.
+                            </p>
+                        </div>
+                        
+                        <div class="about-paragraph">
+                            <h3>🌍 For Kenya and Africa</h3>
+                            <p>
+                                Built with Africa's unique challenges in mind, EduChain addresses the 
+                                continent's pressing need for credential verification. We understand the 
+                                burden of fake certificates, the cost of verification delays, and the 
+                                dreams deferred by bureaucratic barriers. Our solution is local, 
+                                affordable, and designed for the African context.
+                            </p>
+                        </div>
+                        
+                        <div class="about-paragraph">
+                            <h3>⚡ For Innovation</h3>
+                            <p>
+                                Leveraging cutting-edge blockchain technology, we've made the impossible 
+                                possible: certificates that exist forever, verification that happens 
+                                instantly, and trust that needs no intermediary. This isn't just about 
+                                technology—it's about revolutionizing how we think about credentials 
+                                in the digital age.
+                            </p>
+                        </div>
+                        
+                        <div class="about-impact">
+                            <div class="impact-item">
+                                <div class="impact-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                        <path d="M16 21V5C16 4.46957 15.7893 3.96086 15.4142 3.58579C15.0391 3.21071 14.5304 3 14 3H10C9.46957 3 8.96086 3.21071 8.58579 3.58579C8.21071 3.96086 8 4.46957 8 5V21" stroke="currentColor" stroke-width="2"/>
+                                        <path d="M4 7H8M16 7H20M4 12H8M16 12H20M4 17H8M16 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                                <div class="impact-text">
+                                    <strong>For Students:</strong> Credentials you truly own. 
+                                    No one can take them away, alter them, or question their authenticity.
+                                </div>
+                            </div>
+                            
+                            <div class="impact-item">
+                                <div class="impact-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                        <path d="M3 9L12 2L21 9V20C21 20.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V9Z" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                </div>
+                                <div class="impact-text">
+                                    <strong>For Institutions:</strong> Restored trust, eliminated fraud, 
+                                    and a reputation built on verifiable truth.
+                                </div>
+                            </div>
+                            
+                            <div class="impact-item">
+                                <div class="impact-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                        <path d="M21 16V8C20.9996 7.64928 20.9071 7.30481 20.7315 7.00116C20.556 6.69751 20.3037 6.44536 20 6.27L13 2.27C12.696 2.09446 12.3511 2.00205 12 2.00205C11.6489 2.00205 11.304 2.09446 11 2.27L4 6.27C3.69626 6.44536 3.44398 6.69751 3.26846 7.00116C3.09294 7.30481 3.00036 7.64928 3 8V16C3.00036 16.3507 3.09294 16.6952 3.26846 16.9988C3.44398 17.3025 3.69626 17.5546 4 17.73L11 21.73C11.304 21.9055 11.6489 21.9979 12 21.9979C12.3511 21.9979 12.696 21.9055 13 21.73L20 17.73C20.3037 17.5546 20.556 17.3025 20.7315 16.9988C20.9071 16.6952 20.9996 16.3507 21 16Z" stroke="currentColor" stroke-width="2"/>
+                                        <path d="M3.27002 6.96L12 12.01L20.73 6.96M12 22.08V12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                                <div class="impact-text">
+                                    <strong>For Employers:</strong> Instant verification, zero forgeries, 
+                                    and complete confidence in every hire.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="about-cta">
+                            <p class="cta-text">
+                                EduChain isn't just about certificates. It's about restoring faith 
+                                in education itself. Join us in building a future where credentials 
+                                are as trustworthy as the knowledge they represent.
+                            </p>
+                            <a href="../registration/register-institution.html" class="cta-button">
+                                Join the Revolution
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                    <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Advantages Carousel -->
+        <section class="carousel-section" id="features">
+            <div class="section-container">
+                <div class="section-header">
+                    <div class="section-badge">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                            <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Why EduChain?
+                    </div>
+                    <h2 class="section-title">Unmatched Advantages</h2>
+                    <p class="section-subtitle">
+                        Seven reasons why EduChain is transforming education in Kenya and Africa
+                    </p>
+                </div>
+                
+                <div class="carousel-container">
+                    <button class="carousel-btn prev" id="prevBtn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    
+                    <div class="carousel-wrapper">
+                        <div class="carousel-track" id="carouselTrack">
+                            <!-- Card 1: Tamper-Proof -->
+                            <div class="advantage-card">
+                                <div class="card-icon tamper-proof">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" stroke="currentColor" stroke-width="2"/>
+                                        <path d="M7 11V7C7 5.67392 7.52678 4.40215 8.46447 3.46447C9.40215 2.52678 10.6739 2 12 2C13.3261 2 14.5979 2.52678 15.5355 3.46447C16.4732 4.40215 17 5.67392 17 7V11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <circle cx="12" cy="16" r="1" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <h3 class="card-title">100% Tamper-Proof</h3>
+                                <p class="card-description">
+                                    Once a certificate is recorded on the blockchain, it becomes 
+                                    permanently immutable. No one—not even the institution or 
+                                    EduChain—can alter, delete, or forge it. Mathematical certainty 
+                                    replaces trust.
+                                </p>
+                                <div class="card-feature">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                        <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="#10b981" stroke-width="2"/>
+                                    </svg>
+                                    <span>Cryptographically Secured</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Card 2: Instant Verification -->
+                            <div class="advantage-card">
+                                <div class="card-icon instant">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                                        <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                <h3 class="card-title">Instant Verification</h3>
+                                <p class="card-description">
+                                    Verify any certificate in seconds, not weeks. Employers can 
+                                    confirm authenticity immediately without contacting institutions 
+                                    or waiting for mail. Upload a certificate, get instant proof 
+                                    from the blockchain.
+                                </p>
+                                <div class="card-feature">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                        <circle cx="12" cy="12" r="10" stroke="#f59e0b" stroke-width="2"/>
+                                        <path d="M12 6V12L16 14" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                    <span>Real-Time Results</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Card 3: Student Ownership -->
+                            <div class="advantage-card">
+                                <div class="card-icon ownership">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                                        <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 4.58579 16.1716C3.21071 16.9217 3 17.9391 3 19V21" stroke="currentColor" stroke-width="2"/>
+                                        <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                </div>
+                                <h3 class="card-title">True Student Ownership</h3>
+                                <p class="card-description">
+                                    Students own their credentials forever. No institution can revoke 
+                                    or withhold legitimate certificates. No physical copies can be lost 
+                                    in floods or fires. Credentials exist as long as the blockchain 
+                                    exists—forever.
+                                </p>
+                                <div class="card-feature">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                        <path d="M12 15C15.866 15 19 11.866 19 8C19 4.13401 15.866 1 12 1C8.13401 1 5 4.13401 5 8C5 11.866 8.13401 15 12 15Z" stroke="#8b5cf6" stroke-width="2"/>
+                                        <path d="M8.21 13.89L7 23L12 20L17 23L15.79 13.88" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    <span>Portable & Permanent</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Card 4: Cost Effective -->
+                            <div class="advantage-card">
+                                <div class="card-icon cost">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                        <path d="M12 6V12M12 12V18M12 12H8M12 12H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                                <h3 class="card-title">Dramatically Cost-Effective</h3>
+                                <p class="card-description">
+                                    Eliminate printing costs, storage fees, courier charges, and 
+                                    verification staff time. One-time blockchain recording replaces 
+                                    decades of paper management. Scale infinitely without increasing 
+                                    infrastructure costs.
+                                </p>
+                                <div class="card-feature">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                        <path d="M13 7H7V13H13V7Z" stroke="#10b981" stroke-width="2"/>
+                                        <path d="M13 17H7V23H13V17Z" stroke="#10b981" stroke-width="2"/>
+                                        <path d="M23 7H17V13H23V7Z" stroke="#10b981" stroke-width="2"/>
+                                        <path d="M23 17H17V23H23V17Z" stroke="#10b981" stroke-width="2"/>
+                                    </svg>
+                                    <span>Up to 90% Savings</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Card 5: Fraud Prevention -->
+                            <div class="advantage-card">
+                                <div class="card-icon fraud">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                                        <path d="M12 22C12 22 20 18 20 12V5L12 2L4 5V12C4 18 12 22 12 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                <h3 class="card-title">Zero Fraud Guarantee</h3>
+                                <p class="card-description">
+                                    Fake certificates become impossible. Every credential is 
+                                    cryptographically linked to the issuing institution's blockchain 
+                                    address. Forgeries are detected instantly. Fraud simply cannot 
+                                    exist in this system.
+                                </p>
+                                <div class="card-feature">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                        <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="#ef4444" stroke-width="2"/>
+                                        <path d="M15 9L9 15M9 9L15 15" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                    <span>Mathematically Impossible</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Card 6: Future-Proof Technology -->
+                            <div class="advantage-card">
+                                <div class="card-icon future">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                <h3 class="card-title">Future-Proof Technology</h3>
+                                <p class="card-description">
+                                    Built on Ethereum, the world's most secure and widely-adopted 
+                                    smart contract platform. Your certificates will exist as long 
+                                    as the internet exists. As blockchain adoption grows globally, 
+                                    your institution is already ahead of the curve.
+                                </p>
+                                <div class="card-feature">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                        <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    <span>Built to Last Decades</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Card 7: Eco-Friendly -->
+                            <div class="advantage-card">
+                                <div class="card-icon eco">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                                        <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2"/>
+                                        <path d="M12 8V16M8 12H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                                <h3 class="card-title">Eco-Friendly & Sustainable</h3>
+                                <p class="card-description">
+                                    Say goodbye to paper waste, printing costs, and physical storage. 
+                                    One certificate on blockchain saves trees, reduces carbon footprint, 
+                                    and eliminates the environmental impact of traditional certificate 
+                                    management. Go green while going digital.
+                                </p>
+                                <div class="card-feature">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#10b981" stroke-width="2"/>
+                                        <path d="M12 22V12" stroke="#10b981" stroke-width="2"/>
+                                    </svg>
+                                    <span>Zero Paper Waste</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="carousel-btn next" id="nextBtn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="carousel-dots" id="carouselDots">
+                    <span class="dot active" data-index="0"></span>
+                    <span class="dot" data-index="1"></span>
+                    <span class="dot" data-index="2"></span>
+                    <span class="dot" data-index="3"></span>
+                    <span class="dot" data-index="4"></span>
+                    <span class="dot" data-index="5"></span>
+                    <span class="dot" data-index="6"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="how-it-works-section" id="how-it-works">
+            <div class="section-container">
+                <div class="section-header">
+                    <div class="section-badge">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                            <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        Simple Process
+                    </div>
+                    <h2 class="section-title">How EduChain Works</h2>
+                    <p class="section-subtitle">
+                        Three simple steps to secure your academic credentials forever
+                    </p>
+                </div>
+                
+                <div class="steps-container">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <div class="step-icon register">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                                <path d="M16 21V19C16 17.9391 15.5786 16.9217 14.8284 16.1716C14.0783 15.4214 13.0609 15 12 15H5C3.93913 15 2.92172 15.4214 1.17157 16.1716C0.421427 16.9217 0 17.9391 0 19V21" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="8.5" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+                                <path d="M20 8V14M23 11H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="step-title">Register Institution</h3>
+                        <p class="step-description">
+                            Submit your institution details and undergo our verification process. 
+                            Once approved, your institution is registered on the blockchain with 
+                            a unique cryptographic identity.
+                        </p>
+                        <div class="step-time">⏱️ 24-48 hours</div>
+                    </div>
+                    
+                    <div class="step-arrow">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                            <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <div class="step-icon issue">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                                <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" stroke-width="2"/>
+                                <path d="M14 2V8H20M16 13H8M16 17H8M10 9H8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="step-title">Issue Certificates</h3>
+                        <p class="step-description">
+                            Log into your portal, upload certificate PDFs, and issue them to students. 
+                            Each certificate is hashed and recorded on the blockchain, creating an 
+                            immutable proof of authenticity.
+                        </p>
+                        <div class="step-time">⚡ Instant</div>
+                    </div>
+                    
+                    <div class="step-arrow">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                            <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <div class="step-icon verify">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                                <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <h3 class="step-title">Verify Anywhere</h3>
+                        <p class="step-description">
+                            Anyone can verify certificates instantly by uploading the PDF to our 
+                            verification portal. The blockchain confirms authenticity in seconds, 
+                            no intermediaries needed.
+                        </p>
+                        <div class="step-time">⚡ <1 second</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="cta-container">
+                <div class="cta-content">
+                    <h2 class="cta-title">Ready to Transform Your Institution?</h2>
+                    <p class="cta-description">
+                        Join leading educational institutions across Africa using blockchain 
+                        technology to secure their academic credentials. Start issuing 
+                        tamper-proof certificates today.
+                    </p>
+                    <div class="cta-actions">
+                        <a href="../registration/register-institution.html" class="cta-btn primary">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M16 21V19C16 17.9391 15.5786 16.9217 14.8284 16.1716C14.0783 15.4214 13.0609 15 12 15H5C3.93913 15 2.92172 15.4214 1.17157 16.1716C0.421427 16.9217 0 17.9391 0 19V21" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="8.5" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+                                <path d="M20 8V14M23 11H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            Register Your Institution
+                        </a>
+                        <a href="../verification-portal/index.html" class="cta-btn secondary">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            Try Certificate Verification
+                        </a>
+                    </div>
+                    <div class="cta-stats">
+                        <div class="cta-stat">
+                            <div class="stat-number">50+</div>
+                            <div class="stat-text">Institutions</div>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="cta-stat">
+                            <div class="stat-number">1,000+</div>
+                            <div class="stat-text">Certificates</div>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="cta-stat">
+                            <div class="stat-number">100%</div>
+                            <div class="stat-text">Secure</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section" id="faq">
+            <div class="section-container">
+                <div class="section-header">
+                    <div class="section-badge">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                            <path d="M9.09 9C9.3251 8.33167 9.78915 7.76811 10.4 7.40913C11.0108 7.05016 11.7289 6.91894 12.4272 7.03871C13.1255 7.15849 13.7588 7.52152 14.2151 8.06353C14.6713 8.60553 14.9211 9.29152 14.92 10C14.92 12 11.92 13 11.92 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M12 17H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        Got Questions?
+                    </div>
+                    <h2 class="section-title">Frequently Asked Questions</h2>
+                    <p class="section-subtitle">
+                        Everything you need to know about EduChain
+                    </p>
+                </div>
+                
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>What is blockchain and why is it secure?</span>
+                            <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>
+                                Blockchain is a distributed ledger technology that records transactions 
+                                across multiple computers. Once data is recorded, it cannot be altered 
+                                retroactively without altering all subsequent blocks, making it 
+                                mathematically impossible to forge or tamper with certificates. Each 
+                                certificate gets a unique cryptographic fingerprint that's permanently 
+                                stored on the Ethereum blockchain.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>How much does it cost to register an institution?</span>
+                            <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>
+                                Institution registration requires a one-time blockchain transaction fee 
+                                (gas fee) which varies but typically costs around $2-5 USD equivalent in 
+                                cryptocurrency. After registration, each certificate issuance costs 
+                                approximately $0.50-1 USD in gas fees. This is significantly cheaper 
+                                than traditional certificate printing, storage, and verification costs.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Do students need cryptocurrency to receive certificates?</span>
+                            <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>
+                                No! Students don't need any cryptocurrency or technical knowledge. 
+                                They simply receive their certificate PDF as usual. The blockchain 
+                                verification happens in the background. Anyone can verify the certificate 
+                                by uploading it to our public verification portal - no wallet or crypto 
+                                required for verification.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>What happens if EduChain shuts down?</span>
+                            <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>
+                                This is the beauty of blockchain! Even if EduChain ceases operations, 
+                                all certificates remain permanently on the Ethereum blockchain forever. 
+                                Anyone can verify certificates directly on the blockchain using the 
+                                contract address. The data is decentralized and doesn't depend on our 
+                                platform to exist. Your certificates outlive any single company.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>How long does the verification process take?</span>
+                            <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>
+                                Institution registration takes 24-48 hours for our team to review and 
+                                approve. Once approved, certificate issuance is instant - taking only 
+                                15-30 seconds for the blockchain transaction to confirm. Certificate 
+                                verification by employers or other parties takes less than 1 second!
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Can certificates be revoked if needed?</span>
+                            <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>
+                                Yes! Institutions can revoke certificates if needed (for example, in 
+                                cases of academic misconduct discovered later). The certificate remains 
+                                on the blockchain, but its status is updated to "revoked" with a reason 
+                                recorded. Anyone verifying it will see the revocation status. This 
+                                maintains the audit trail while invalidating the credential.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Is my institution's data private and secure?</span>
+                            <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>
+                                Absolutely! We only store certificate hashes (cryptographic fingerprints) 
+                                on the blockchain, not the actual certificate content. Student personal 
+                                information is encrypted and stored securely. The blockchain only contains 
+                                proof that a certificate exists and who issued it - not sensitive personal 
+                                data. We comply with data protection regulations including GDPR principles.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Which blockchain network does EduChain use?</span>
+                            <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>
+                                EduChain is built on Ethereum's Sepolia testnet currently, which is 
+                                perfect for testing and development. For production deployments, we use 
+                                Ethereum mainnet or Polygon (a layer-2 scaling solution) depending on 
+                                your institution's needs. Both are highly secure, widely-adopted networks 
+                                with proven track records.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faq-cta">
+                    <p>Still have questions?</p>
+                    <a href="mailto:zubeirabdullahi816@gmail.com" class="faq-contact-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="currentColor" stroke-width="2"/>
+                            <path d="M22 6L12 13L2 6" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        Contact Support
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <img src="../../img/Logo.png" alt="EduChain Logo" class="footer-logo">
+                    <div class="footer-brand-text">
+                        <h3 class="footer-title">EduChain</h3>
+                        <p class="footer-tagline">Trust. Verify. Empower.</p>
+                    </div>
+                </div>
+                <p class="footer-description">
+                    Blockchain-powered certificates that restore trust in education. 
+                    Built for Africa, designed for the future.
+                </p>
+            </div>
+            
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4 class="footer-heading">Platform</h4>
+                    <ul class="footer-list">
+                        <li><a href="../registration/register-institution.html">Register Institution</a></li>
+                        <li><a href="../verification-portal/index.html">Verify Certificate</a></li>
+                        <li><a href="#about">About EduChain</a></li>
+                        <li><a href="#features">Features</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4 class="footer-heading">Resources</h4>
+                    <ul class="footer-list">
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#features">Documentation</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="mailto:zubeirabdullahi816@gmail.com">Support</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4 class="footer-heading">Connect</h4>
+                    <ul class="footer-list">
+                        <li><a href="mailto:zubeirabdullahi816@gmail.com">Contact Us</a></li>
+                        <li><a href="#twitter">Twitter</a></li>
+                        <li><a href="#linkedin">LinkedIn</a></li>
+                        <li><a href="#github">GitHub</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4 class="footer-heading">Get in Touch</h4>
+                    <p class="footer-contact">
+                        Have questions? We're here to help.
+                    </p>
+                    <a href="mailto:zubeirabdullahi816@gmail.com" class="footer-email">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="currentColor" stroke-width="2"/>
+                            <path d="M22 6L12 13L2 6" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        zubeirabdullahi816@gmail.com
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="footer-copyright">
+                    © 2025 EduChain. All rights reserved. Built with ❤️ for Africa.
+                </p>
+                <div class="footer-legal">
+                    <a href="#privacy">Privacy Policy</a>
+                    <span class="separator">•</span>
+                    <a href="#terms">Terms of Service</a>
+                    <span class="separator">•</span>
+                    <a href="#security">Security</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="landing.js"></script>
+</body>
+</html>

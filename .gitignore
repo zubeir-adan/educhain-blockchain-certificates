@@ -1,0 +1,53 @@
+# Create .gitignore
+@'
+# Environment variables - CRITICAL
+.env
+.env.local
+.env.production
+.env.test
+*.env
+_env
+
+# Hardhat files
+cache/
+artifacts/
+node_modules/
+coverage/
+typechain/
+typechain-types/
+.hardhat/
+
+# Configuration files with secrets
+hardhat.config.cjs
+hardhat.config.js
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# Firebase
+.firebase/
+firebase-debug.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Private keys
+*.key
+*.pem
+*-key.json
+secrets/
+
+# Test files with keys
+test-contract.js
+test-educhain-v2.js
+test-v2-contract.js
+debug-env.js
+'@ | Out-File -FilePath .gitignore -Encoding UTF8
